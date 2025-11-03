@@ -1,4 +1,4 @@
-﻿package ru.university.lab2;
+package ru.university.lab2;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
