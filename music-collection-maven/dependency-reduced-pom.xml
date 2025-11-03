@@ -3,6 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>ru.university.lab2</groupId>
   <artifactId>music-collection-maven</artifactId>
+  <packaging>pom</packaging>
   <name>music-collection-maven</name>
   <version>1.0-SNAPSHOT</version>
   <url>http://maven.apache.org</url>
@@ -29,6 +30,10 @@
       </plugin>
     </plugins>
   </build>
+  <modules>
+    <module>core</module>
+    <module>cli</module>
+  </modules>
   <dependencies>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
