@@ -1,4 +1,7 @@
-package ru.university.lab2;
+package ru.university.lab2.cli;
+
+import ru.university.lab2.core.Artist;
+import ru.university.lab2.core.MusicService;
 
 public class App {
     public static void main(String[] args) {

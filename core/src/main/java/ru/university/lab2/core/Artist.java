@@ -1,4 +1,4 @@
-package ru.university.lab2;
+package ru.university.lab2.core;
 
 public class Artist {
     private String name;

@@ -1,4 +1,5 @@
-package ru.university.lab2;
+package ru.university.lab2.core;
+
 
 import java.util.List;
 
