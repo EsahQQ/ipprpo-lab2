@@ -1,0 +1,5 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+core,ru.university.lab2.core,Song,0,15,0,0,0,6,0,3,0,3
+core,ru.university.lab2.core,Artist,0,9,0,0,0,4,0,2,0,2
+core,ru.university.lab2.core,Album,0,18,0,0,0,7,0,3,0,3
+core,ru.university.lab2.core,MusicService,0,171,0,2,0,33,0,9,0,8

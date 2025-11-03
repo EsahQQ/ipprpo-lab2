@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MusicService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">core</a> &gt; <a href="index.source.html" class="el_package">ru.university.lab2.core</a> &gt; <span class="el_source">MusicService.java</span></div><h1>MusicService.java</h1><pre class="source lang-java linenums">package ru.university.lab2.core;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+<span class="fc" id="L7">public class MusicService {</span>
+<span class="fc" id="L8">    private final List&lt;Artist&gt; artists = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L9">    private final List&lt;Album&gt; albums = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L10">    private final List&lt;Song&gt; songs = new ArrayList&lt;&gt;();</span>
+
+    public void setupInitialData() {
+<span class="fc" id="L13">        Artist queen = new Artist(&quot;Queen&quot;);</span>
+<span class="fc" id="L14">        Artist metallica = new Artist(&quot;Metallica&quot;);</span>
+<span class="fc" id="L15">        artists.add(queen);</span>
+<span class="fc" id="L16">        artists.add(metallica);</span>
+
+<span class="fc" id="L18">        Song bohemianRhapsody = new Song(&quot;Bohemian Rhapsody&quot;, queen);</span>
+<span class="fc" id="L19">        Song weWillRockYou = new Song(&quot;We Will Rock You&quot;, queen);</span>
+<span class="fc" id="L20">        Song masterOfPuppets = new Song(&quot;Master of Puppets&quot;, metallica);</span>
+<span class="fc" id="L21">        Song enterSandman = new Song(&quot;Enter Sandman&quot;, metallica);</span>
+<span class="fc" id="L22">        songs.add(bohemianRhapsody);</span>
+<span class="fc" id="L23">        songs.add(weWillRockYou);</span>
+<span class="fc" id="L24">        songs.add(masterOfPuppets);</span>
+<span class="fc" id="L25">        songs.add(enterSandman);</span>
+
+<span class="fc" id="L27">        Album aNightAtTheOpera = new Album(&quot;A Night at the Opera&quot;, 1975, List.of(bohemianRhapsody));</span>
+<span class="fc" id="L28">        Album newsOfTheWorld = new Album(&quot;News of the World&quot;, 1977, List.of(weWillRockYou));</span>
+<span class="fc" id="L29">        Album metallicaAlbum = new Album(&quot;Metallica (The Black Album)&quot;, 1991, List.of(enterSandman));</span>
+<span class="fc" id="L30">        albums.add(aNightAtTheOpera);</span>
+<span class="fc" id="L31">        albums.add(newsOfTheWorld);</span>
+<span class="fc" id="L32">        albums.add(metallicaAlbum);</span>
+<span class="fc" id="L33">    }</span>
+
+    public List&lt;Song&gt; findSongsByArtist(Artist artist) {
+<span class="fc" id="L36">        return songs.stream()</span>
+<span class="fc" id="L37">                .filter(song -&gt; song.getArtist().equals(artist))</span>
+<span class="fc" id="L38">                .collect(Collectors.toList());</span>
+    }
+
+    public List&lt;Album&gt; filterAlbumsByYear(int year) {
+<span class="fc" id="L42">        return albums.stream()</span>
+<span class="fc bfc" id="L43" title="All 2 branches covered.">                .filter(album -&gt; album.getReleaseYear() == year)</span>
+<span class="fc" id="L44">                .collect(Collectors.toList());</span>
+    }
+
+    public Artist findArtistByName(String name) {
+<span class="fc" id="L48">        return artists.stream()</span>
+<span class="fc" id="L49">                .filter(artist -&gt; artist.getName().equalsIgnoreCase(name))</span>
+<span class="fc" id="L50">                .findFirst()</span>
+<span class="fc" id="L51">                .orElse(null);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>
